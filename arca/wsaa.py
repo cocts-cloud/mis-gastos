@@ -27,14 +27,13 @@ CACHE_DIR = Path(__file__).parent / ".ta_cache"
 
 def _tra(servicio: str) -> bytes:
     """Arma el pedido de ticket (TRA) en XML."""
-    ahora = datetime.now(timezone.utc)
-    fmt = "%Y-%m-%dT%H:%M:%S%z"
+    ahora = datetime.now(timezone.utc).replace(microsecond=0)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>'
         '<loginTicketRequest version="1.0"><header>'
         f"<uniqueId>{int(time.time())}</uniqueId>"
-        f"<generationTime>{(ahora - timedelta(minutes=10)).strftime(fmt)}</generationTime>"
-        f"<expirationTime>{(ahora + timedelta(minutes=10)).strftime(fmt)}</expirationTime>"
+        f"<generationTime>{(ahora - timedelta(minutes=10)).isoformat()}</generationTime>"
+        f"<expirationTime>{(ahora + timedelta(minutes=10)).isoformat()}</expirationTime>"
         f"</header><service>{servicio}</service></loginTicketRequest>"
     ).encode()
 
