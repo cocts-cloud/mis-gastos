@@ -1,0 +1,17 @@
+{
+  "cliente1": {
+    "razon_social": "EMPRESA EJEMPLO S.A.",
+    "cuit": "30000000007",
+    "condicion_iva": "responsable_inscripto",
+    "descripcion": "Servicios Informaticos {mes}",
+    "importe": 100000.0,
+    "archivo": "{numero} Empresa Ejemplo {mes}.pdf",
+    "email": {
+      "para": [
+        "contacto@ejemplo.com"
+      ],
+      "asunto": "FC {Mes}.",
+      "texto": "Hola, como va?\nAdjunto FC de {Mes}.\n\nSaludos."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Credenciales de ARCA: nunca al repo
+arca/credenciales/
+*.key
+*.crt
+*.pem
+*.csr
+arca/.ta_cache/
+__pycache__/
+
+# Datos reales de clientes y facturas emitidas (el repo es público)
+arca/clientes.json
+arca/emitidas.jsonl
