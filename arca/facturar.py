@@ -3,7 +3,8 @@
 Uso:
     python -m arca.facturar --ultimo                 # consulta el último número emitido
     python -m arca.facturar maineri bitar            # emite solo esos clientes
-    python -m arca.facturar --todos --mes "Nov 26"   # emite todas
+    python -m arca.facturar --todos --mes "Nov 26"   # emite las de clientes mensuales
+    python -m arca.facturar hm --importe 85000       # cliente ocasional con monto
 
 Configuración por variables de entorno:
     ARCA_CUIT      CUIT del emisor (ej. 20286560955)
@@ -22,7 +23,7 @@ from datetime import date
 from pathlib import Path
 
 from .wsaa import obtener_ta
-from .wsfe import WSFE, ErrorARCA
+from .wsfe import CONDICION_IVA, WSFE, ErrorARCA
 
 MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto",
          "Septiembre", "Octubre", "Noviembre", "Diciembre"]
@@ -74,7 +75,7 @@ def main() -> None:
         return
 
     clientes = json.loads(CLIENTES.read_text())
-    claves = list(clientes) if a.todos else a.clientes
+    claves = [k for k, c in clientes.items() if c.get("mensual")] if a.todos else a.clientes
     if not claves:
         p.error("indicá clientes o --todos")
     if a.importe and len(claves) != 1:
@@ -82,8 +83,14 @@ def main() -> None:
     desconocidos = [c for c in claves if c not in clientes]
     if desconocidos:
         p.error(f"clientes desconocidos: {', '.join(desconocidos)}")
+    for clave in claves:
+        c = clientes[clave]
+        if c["condicion_iva"] not in CONDICION_IVA:
+            p.error(f"{clave}: falta confirmar la condición frente al IVA en clientes.json")
+        if not (a.importe or c.get("importe")):
+            p.error(f"{clave}: no tiene importe fijo, indicalo con --importe")
 
-    mes, mes_nombre = _mes_facturado(a.mes)
+    mes, _ = _mes_facturado(a.mes)
     for clave in claves:
         c = clientes[clave]
         importe = a.importe or c["importe"]

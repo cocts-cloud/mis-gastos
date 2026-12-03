@@ -12,6 +12,19 @@
       ],
       "asunto": "FC {Mes}.",
       "texto": "Hola, como va?\nAdjunto FC de {Mes}.\n\nSaludos."
-    }
+    },
+    "mensual": true,
+    "domicilio": "Calle Falsa 123"
+  },
+  "ocasional1": {
+    "razon_social": "OTRA EMPRESA S.R.L.",
+    "cuit": "30000000007",
+    "domicilio": "",
+    "condicion_iva": "responsable_inscripto",
+    "mensual": false,
+    "descripcion": "Servicios Informaticos",
+    "importe": null,
+    "archivo": "{numero} Otra Empresa {mes}.pdf",
+    "email": null
   }
 }
